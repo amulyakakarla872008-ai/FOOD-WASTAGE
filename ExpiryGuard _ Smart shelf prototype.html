@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ExpiryGuard | Smart shelf prototype</title>
+<meta name="claude:search" content="Interactive ExpiryGuard smart shelf prototype laid out like the original PDF. Includes a 7-step workflow overview, a score calculator, heat map, dashboard table, a Scan stock screen to receive batches, and an Alerts screen with staff messages and an activity log. Sample data.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#e9eeee;--card:#fff;--ink:#14222d;--mute:#5b6b74;--line:#dfe6e8;--teal:#0f5c6e;--navy:#14222d;--amber:#e0a21a;--g:#2f8f6a;--gb:#e3f4ec;--r:#d9482f;--rb:#fbe6e1;--pu:#6b4a9a;--ab:#fdf3da}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a20;--card:#17262e;--ink:#eaf1f3;--mute:#9db0b8;--line:#2b3d46;--gb:#173a2c;--rb:#44211b;--ab:#3d3010}}
+:root[data-theme="dark"]{--bg:#0e1a20;--card:#17262e;--ink:#eaf1f3;--mute:#9db0b8;--line:#2b3d46;--gb:#173a2c;--rb:#44211b;--ab:#3d3010}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;margin:0}
+.pg{max-width:1000px;margin:0 auto 18px;background:var(--bg);border:1px solid var(--line);position:relative;min-height:380px}
+.top{background:var(--teal);color:#fff;font-size:12px;font-weight:700;padding:9px 18px;display:flex;justify-content:space-between}
+.top span+span{font-weight:400;opacity:.85}
+.body{padding:20px 22px 40px;display:grid;grid-template-columns:1fr 1.1fr;gap:26px}
+.foot{position:absolute;left:22px;bottom:10px;font-size:11px;font-style:italic;color:var(--mute)}
+.crumb{font-size:12px;color:var(--mute)}
+h2{font-size:30px;line-height:1.15;margin:6px 0 8px}
+h2:after{content:"";display:block;width:36px;height:3px;background:var(--teal);margin-top:10px}
+.why{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:16px;font-size:13px}
+.why b{display:block;color:var(--teal);font-size:12px;margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;align-self:start}
+.card h3{margin:0 0 12px;color:var(--teal);font-size:14px}
+.note{font-size:12px;color:var(--mute);margin:12px 0 0}
+.cover{background:var(--navy);color:#fff;min-height:400px;border-left:12px solid var(--teal);padding:60px 40px 40px;position:relative}
+.cover small{color:#9db6c0}
+.cover h1{font-size:62px;font-family:Georgia,serif;font-weight:400;margin:6px 0 0;line-height:1}
+.cover hr{width:210px;height:3px;border:0;background:var(--amber);margin:6px 0 22px}
+.cover h3{font-size:20px;max-width:440px;margin:0 0 10px}
+.cover em{color:var(--amber)}
+.cover p{max-width:520px;color:#b9c9d0;font-size:13px;margin-top:40px}
+.sq{position:absolute;top:36px;right:40px;display:flex;gap:10px}.sq i{width:34px;height:34px;border-radius:7px}
+.bc{height:84px;background:#fff;border:1px solid var(--line);border-radius:8px;position:relative;padding:8px 20px}
+.bc svg{width:100%;height:100%}.bc:after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:var(--r)}
+.dec{border:1px solid var(--g);background:var(--gb);color:var(--g);font-weight:700;border-radius:8px;padding:10px;margin-top:14px;font-size:13px}
+.btn{border:0;border-radius:8px;background:var(--teal);color:#fff;padding:10px 22px;font-weight:700;cursor:pointer;font-size:13px}
+table.kv{width:100%;border-collapse:collapse}table.kv td{padding:10px 4px;border-bottom:1px solid var(--line)}table.kv td:first-child{color:var(--mute);width:40%}table.kv td+td{font-weight:700}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.sl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}.sl b{color:var(--ink)}
+.bars{margin:14px 0}.bar{display:grid;grid-template-columns:90px 1fr 70px;gap:8px;align-items:center;font-size:12px;margin:8px 0}
+.tr{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.tr i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.big{font-family:Georgia,serif;font-size:42px;color:var(--r)}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:11px;font-weight:700;color:#fff}
+.Safe{background:var(--g)}.Attention{background:var(--amber)}.Critical{background:var(--r)}.Expired{background:var(--pu)}
+.hm{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cell{border:1px solid var(--line);background:var(--line);border-radius:8px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--mute);cursor:pointer}
+.cell.on{background:var(--r);color:#fff;border:3px solid var(--navy)}
+.lg{display:flex;gap:14px;font-size:11px;margin-top:12px;flex-wrap:wrap}.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.al{border:1px solid var(--line);border-left:5px solid var(--r);border-radius:8px;padding:14px;font-size:13px}.al small{color:var(--mute)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;font-size:13px;cursor:pointer}
+.opt b{display:block}.opt em{display:none;font-size:12px;margin-top:4px;font-style:normal}
+.opt.s{display:block}.opt.s em{display:block}
+.opt.good.s{border:2px solid var(--g);background:var(--gb)}.opt.good.s em{color:var(--g)}
+.opt.risk.s,.opt.never.s{border:2px solid var(--r);background:var(--rb)}.opt.risk.s em,.opt.never.s em{color:var(--r)}
+.wide{padding:20px 22px 40px;display:block}
+.wide h2:after{display:none}.wide h2{margin-bottom:12px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-left:4px solid;border-radius:8px;padding:10px 12px;display:flex;gap:10px;align-items:baseline;font-size:12px;color:var(--mute)}.cnt b{font-size:22px;color:var(--ink);font-family:Georgia,serif}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table.t{border-collapse:collapse;width:100%;min-width:620px;font-size:12px}table.t th{color:var(--mute);text-align:left;padding:8px;font-weight:600}table.t td{padding:7px 8px;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.warn{background:var(--ab);border:1.5px solid var(--amber)}
+ul{margin:0;padding-left:16px}li{margin:4px 0}
+.ug{display:grid;grid-template-columns:78px 1fr;gap:6px 10px;align-items:start;font-size:12.5px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.fs{background:var(--card);border:1px solid var(--line);border-top:4px solid;border-radius:12px;padding:12px;text-align:left;color:var(--ink);cursor:pointer;font-size:13px}.fs i{display:inline-flex;width:26px;height:26px;border-radius:50%;color:#fff;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:13px;margin-bottom:6px}.fs b{display:block;font-size:15px}.fs span{color:var(--mute);font-size:12px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center;font-size:12px;color:var(--mute)}.chips button{border:1.5px solid var(--teal);background:var(--card);color:var(--teal);border-radius:99px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:12px}.lg2{padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px}.lg2 b{color:var(--teal);margin-right:8px}.ac{border:1px solid var(--line);border-left:5px solid var(--r);border-radius:8px;padding:12px;margin-bottom:10px;font-size:13px;background:var(--card)}.ac.ex{border-left-color:var(--pu)}.ac.ok{opacity:.55}.fld{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fld label{font-size:11px;color:var(--mute);display:block}.fld input,.fld select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:13px}
+@media(max-width:700px){.body,.two{grid-template-columns:1fr}.cnt{grid-template-columns:1fr 1fr}.cover{padding:50px 22px 30px}.cover h1{font-size:44px}.sq{top:16px;right:16px}.foot{position:static;padding:0 22px 14px}.body{padding-bottom:10px}}
+</style>
+</head>
+<body>
+
+<div class="pg cover"><div class="sq"><i style="background:var(--g)"></i><i style="background:var(--amber)"></i><i style="background:var(--r)"></i></div>
+<small>Smart shelf prototype</small><h1>ExpiryGuard</h1><hr>
+<h3>AI-assisted smart expiry-waste reduction for supermarkets</h3><em>Catch it before it becomes waste.</em>
+<p>A guided walkthrough of the working prototype: one crate of 40 yogurt cups, followed through all 7 steps from the loading dock to the next order. Sample data as of 2 November 2026.</p></div>
+
+<div class="pg"><div class="top"><span>ExpiryGuard | Smart shelf prototype</span><span>Workflow</span></div><div class="wide"><h2>How the system works</h2><p style="margin:0 0 14px">One crate of yogurt, from the loading dock to the next order. Tap a step to jump to its page.</p><div class="flow" id="flow"></div><div class="chips"><span>App screens:</span><button data-go="9">Dashboard</button><button data-go="10">Scan stock</button><button data-go="11">Alerts</button></div><p class="note"><b>Flow:</b> scan, store, predict, alert staff.</p></div><div class="foot">Prototype with sample data. Catch it before it becomes waste.</div></div>
+
+<div class="pg"><div class="top"><span>ExpiryGuard | Smart shelf prototype</span><span>2 / 10</span></div><div class="body"><div>
+<div class="crumb">Step 1 of 7 | The life of one crate of yogurt</div><h2>A crate of yogurt arrives</h2>
+<p>It is 8:00 am at the loading dock. A crate holds 40 yogurt cups. A staff member points a phone or scanner at the label on the crate.</p>
+<div class="why"><b>Why it matters</b>Stock that isn’t scanned in is invisible. Capturing it at the door is what makes every later step automatic.</div></div>
+<div class="card"><h3>Receiving dock: scan the crate</h3><div class="bc"><svg id="bars" preserveAspectRatio="none" viewBox="0 0 200 60"></svg></div>
+<div class="dec" id="dec">Tap “Scan crate” to decode the label.</div><p style="margin:12px 0 0"><button class="btn" id="scan">Scan crate</button></p>
+<p class="note">Works with a handheld scanner or the phone camera. The same scan works for barcodes and QR codes.</p></div></div>
+<div class="foot">Prototype with sample data. Catch it before it becomes waste.</div></div>
+
+<div class="pg"><div class="top"><span>ExpiryGuard | Smart shelf prototype</span><span>3 / 10</span></div><div class="body"><div>
+<div class="crumb">Step 2 of 7 | The life of one crate of yogurt</div><h2>The batch is saved</h2>
+<p>The scan becomes one database row. ExpiryGuard tracks batches, not just products.</p>
+<div class="why"><b>Why it matters</b>Batch-level records let the system warn about the exact cups at risk, not the whole product line.</div></div>
+<div class="card"><h3>Database row created</h3><table class="kv"><tr><td>Product</td><td>Yogurt cups</td></tr><tr><td>Batch</td><td>YG-2210</td></tr><tr><td>Quantity</td><td>40 cups</td></tr><tr><td>Expiry</td><td>in 3 days (2026-11-05)</td></tr><tr><td>Shelf</td><td>Dairy 2</td></tr><tr><td>Sales so far</td><td>about 3 per day</td></tr></table>
+<p class="note">One row per batch, not per product: two crates of the same yogurt can expire on different days.</p></div></div>
+<div class="foot">Prototype with sample data. Catch it before it becomes waste.</div></div>
+
+<div class="pg"><div class="top"><span>ExpiryGuard | Smart shelf prototype</span><span>4 / 10</span></div><div class="body"><div>
+<div class="crumb">Step 3 of 7 | The life of one crate of yogurt</div><h2>The AI scores the urgency</h2>
+<p>Three signals are blended into a 0 to 100 priority score: how close the date is, how many cups are likely to stay unsold, and how large the batch is.</p>
+<div class="why"><b>Why it matters</b>A batch with 3 days left but fast sales is fine. The same batch with slow sales is a problem. Time alone isn’t enough.</div></div>
+<div class="card"><h3>AI urgency score (live in the app)</h3>
+<div class="sl"><span>Days until expiry</span><b id="vd">3</b></div><input type="range" id="d" min="0" max="14" value="3">
+<div class="sl"><span>Cups sold per day</span><b id="vs">3</b></div><input type="range" id="s" min="0" max="20" value="3">
+<div class="bars"><div class="bar"><span>Time pressure</span><div class="tr"><i id="b1"></i></div><span>weight 50%</span></div><div class="bar"><span>Unsold risk</span><div class="tr"><i id="b2"></i></div><span>weight 35%</span></div><div class="bar"><span>Volume</span><div class="tr"><i id="b3"></i></div><span>weight 15%</span></div></div>
+<div id="un" style="font-size:13px"></div><div style="margin-top:8px;display:flex;gap:14px;align-items:center"><span style="color:var(--mute);font-size:13px">Priority score</span><span class="big" id="sc" style="color:var(--r)"></span><span id="lv"></span></div>
+<p class="note">Shorten the shelf life or slow the sales and the group changes. A fast seller with 3 days left stays Safe.</p></div></div>
+<div class="foot">Prototype with sample data. Catch it before it becomes waste.</div></div>
+
+<div class="pg"><div class="top"><span>ExpiryGuard | Smart shelf prototype</span><span>5 / 10</span></div><div class="body"><div>
+<div class="crumb">Step 4 of 7 | The life of one crate of yogurt</div><h2>The dashboard lights up the shelf</h2>
+<p>The store map colors each shelf by its worst batch, so a manager sees where to walk first. Dairy 2 turns red.</p>
+<div class="why"><b>Why it matters</b>Instead of checking thousands of items by hand, staff go straight to the shelf that needs them.</div></div>
+<div class="card"><h3>Store expiry heat map</h3><div class="hm" id="hm"></div>
+<div class="lg"><span><i style="background:var(--g)"></i>Safe</span><span><i style="background:var(--amber)"></i>Attention</span><span><i style="background:var(--r)"></i>Critical</span><span><i style="background:var(--pu)"></i>Expired</span></div>
+<p class="note" id="hn">Each shelf takes the color of its worst batch. Tap a shelf in the app to list only its batches.</p></div></div>
+<div class="foot">Prototype with sample data. Catch it before it becomes waste.</div></div>
+
+<div class="pg"><div class="top"><span>ExpiryGuard | Smart shelf prototype</span><span>6 / 10</span></div><div class="body"><div>
+<div class="crumb">Step 5 of 7 | The life of one crate of yogurt</div><h2>The right person gets an alert</h2>
+<p>The alert goes to the staff member who owns that section, with the numbers and the next move. No hunting through reports.</p>
+<div class="why"><b>Why it matters</b>An alert that arrives before expiry leaves time to act. Finding the problem on the date is too late.</div></div>
+<div class="card"><h3>Alert on the staff phone</h3><div class="al"><small>ExpiryGuard | to Priya (Dairy)</small><p style="margin:6px 0"><b>Critical: Yogurt cups, Dairy 2</b></p><p style="margin:0 0 12px;font-size:12px">40 cups expire in 3 days. About 31 are likely to stay unsold.</p><button class="btn" id="ack" style="width:100%">Acknowledge</button></div>
+<p class="note">Alerts go to the owner of that section, with the numbers and the next move. Expired batches get a different message: remove from shelf, do not sell or donate.</p></div></div>
+<div class="foot">Prototype with sample data. Catch it before it becomes waste.</div></div>
+
+<div class="pg"><div class="top"><span>ExpiryGuard | Smart shelf prototype</span><span>7 / 10</span></div><div class="body"><div>
+<div class="crumb">Step 6 of 7 | The life of one crate of yogurt</div><h2>Staff choose what to do</h2>
+<p>The system suggests, people decide. Three options are offered and each gets honest feedback.</p>
+<div class="why"><b>Why it matters</b>The goal is less waste without ever putting unsafe food on sale. Humans stay in charge of food-safety calls.</div></div>
+<div class="card"><h3>What would you do?</h3>
+<button class="opt good"><b>Move it to the priority area and apply the store’s approved discount</b><em>Correct: it sells while still in date.</em></button>
+<button class="opt risk"><b>Leave it and check again next week</b><em>Risky: about 31 cups would be thrown away.</em></button>
+<button class="opt never"><b>Keep selling it after the date if it looks fine</b><em>Never: past expiry, food comes off the shelf.</em></button>
+<p class="note">The system suggests, people decide. It never recommends selling or donating food after its legal or safe expiry date.</p></div></div>
+<div class="foot">Prototype with sample data. Catch it before it becomes waste.</div></div>
+
+<div class="pg"><div class="top"><span>ExpiryGuard | Smart shelf prototype</span><span>8 / 10</span></div><div class="body"><div>
+<div class="crumb">Step 7 of 7 | The life of one crate of yogurt</div><h2>The result feeds the next order</h2>
+<p>The outcome is recorded. Here is the same batch with and without ExpiryGuard.</p>
+<div class="why"><b>Why it matters</b>Every logged result teaches the system the true sales rate, so future orders can be smaller or better timed.</div></div>
+<div class="card"><h3>Same batch, two outcomes</h3>
+<b style="font-size:13px">Without</b><div class="tr" style="height:14px;margin:4px 0"><i style="width:78%;background:var(--r)"></i></div><small style="color:var(--mute)">31 cups wasted</small><br>
+<b style="font-size:13px;display:block;margin-top:10px">With ExpiryGuard</b><div class="tr" style="height:14px;margin:4px 0"><i style="width:33%;background:var(--g)"></i></div><small style="color:var(--mute)">13 cups wasted</small>
+<div style="font-family:Georgia,serif;font-size:32px;color:var(--g);margin:16px 0 4px">18 cups saved</div>
+<p style="margin:0;font-size:13px">Worth about 21.60 at an assumed 1.20 per cup, plus the staff time of checking by hand.</p>
+<p class="note"><i>Assumption: the priority area triples daily sales. Change both figures to match your store.</i></p>
+<p style="font-size:13px;margin:10px 0 0">Learning loop: scan &gt; predict &gt; act &gt; learn. Each logged result corrects the sales rate used for future orders.</p></div></div>
+<div class="foot">Prototype with sample data. Catch it before it becomes waste.</div></div>
+
+<div class="pg"><div class="top"><span>ExpiryGuard | Smart shelf prototype</span><span>9 / 10</span></div><div class="wide">
+<h2>Prototype screen: Dashboard</h2>
+<div class="cnt"><div style="border-color:var(--g)"><b id="c_Safe">2</b>Safe</div><div style="border-color:var(--amber)"><b id="c_Attention">3</b>Attention</div><div style="border-color:var(--r)"><b id="c_Critical">4</b>Critical</div><div style="border-color:var(--pu)"><b id="c_Expired">1</b>Expired: remove</div></div>
+<div class="tw"><table class="t"><thead><tr><th>Product</th><th>Shelf</th><th>Qty</th><th>Days left</th><th>Likely unsold</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">Sorted by urgency, then priority score. Expired batches only offer removal. The app has two more screens: Scan stock (receive a batch) and Alerts (staff messages and activity log).</p></div>
+<div class="foot">Prototype with sample data. Catch it before it becomes waste.</div></div>
+
+<div class="pg"><div class="top"><span>ExpiryGuard | Smart shelf prototype</span><span>App screen</span></div><div class="body"><div><div class="crumb">App screen | Scan stock</div><h2>Scan stock</h2><p>Receive a batch: scan the label, confirm the details and save. The dashboard, alerts and activity log update straight away.</p><div class="why"><b>Try it</b>Tap Simulate scan, or type your own batch. Use a negative number of days to see an expired batch, which only gets a removal alert.</div></div><div class="card"><h3>Receive a batch</h3><div class="fld"><div style="grid-column:1/3"><label>Product</label><input id="f_n" value="Fresh cream"></div><div><label>Quantity</label><input id="f_q" type="number" value="30"></div><div><label>Days to expiry</label><input id="f_d" type="number" value="4"></div><div><label>Sales per day</label><input id="f_s" type="number" value="3"></div><div><label>Shelf</label><select id="f_sh"></select></div></div><p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="save">Save batch</button><button class="btn" id="sim" style="background:var(--navy)">Simulate scan</button></p><div class="dec" id="fr">Fill in the details or tap Simulate scan.</div></div></div><div class="foot">Prototype with sample data. Catch it before it becomes waste.</div></div>
+
+<div class="pg"><div class="top"><span>ExpiryGuard | Smart shelf prototype</span><span>App screen</span></div><div class="wide"><h2>Alerts</h2><div class="two"><div><h3 style="margin:0 0 4px;color:var(--teal);font-size:14px">Staff messages</h3><div class="note" style="margin:0 0 10px" id="ac"></div><div id="al2"></div><p class="note">Each alert goes to the owner of that section. Names other than Priya are sample names.</p></div><div class="card"><h3>Activity log</h3><div id="lg"></div></div></div></div><div class="foot">Prototype with sample data. Catch it before it becomes waste.</div></div>
+
+<div class="pg"><div class="top"><span>ExpiryGuard | Smart shelf prototype</span><span>10 / 10</span></div><div class="wide">
+<h2>How the prototype decides</h2>
+<div class="two"><div class="card"><h3>Priority score (0 to 100)</h3><p style="margin:0 0 8px"><b>Score = 50% time pressure + 35% unsold risk + 15% volume</b></p><ul><li>Time pressure: 1 minus days left divided by 14, never below 0.</li><li>Unsold risk: cups left at expiry (quantity minus daily sales times days left), as a share of quantity.</li><li>Volume: quantity divided by 60, capped at 1.</li></ul></div>
+<div class="card"><h3>Urgency groups</h3><div class="ug"><span class="pill Safe">Safe</span><span>Plenty of shelf life. Normal stock rotation.</span><span class="pill Attention">Attention</span><span>7 days or fewer left, or score 40 and above. Plan action.</span><span class="pill Critical">Critical</span><span>3 days or fewer with at least 40% likely unsold, expiring today, or score 65 and above. Act now.</span><span class="pill Expired">Expired</span><span>Past the expiry date. Remove from shelf. Never sell or donate.</span></div></div></div>
+<div class="two"><div class="card warn"><h3 style="color:var(--ink)">Safety first</h3>The system never recommends selling or donating food after its legal or safe expiry date. Staff follow food-safety regulations and manufacturer instructions.</div>
+<div class="card"><h3>Built from simple parts</h3>Barcode scanner or phone camera, a database of expiry and sales data, a simple prediction model, and a web or mobile dashboard with alerts. Flow: scan, store, predict, alert staff.</div></div>
+<b style="font-size:13px">Next steps</b><p style="margin:4px 0 0;font-size:13px">Add a live camera scanner, save data between sessions, replace the rules with a model trained on real sales history, and connect alerts to staff phones.</p></div>
+<div class="foot">Prototype with sample data. Catch it before it becomes waste.</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let h="";for(let i=0,x=0;x<196;i++){const w=1+(i*7%3);if(i%2==0)h+=`<rect x="${x}" y="0" width="${w}" height="60" fill="#14222d"/>`;x+=w+(i%3==0?2:1)}
+$("bars").innerHTML=h;
+$("scan").onclick=()=>{$("dec").innerHTML="Decoded: Yogurt cups, batch YG-2210"};
+function lv(q,d,s){if(d<0)return{l:"Expired",sc:92,un:q,t:0,r:1,v:1};
+const un=Math.max(0,q-s*d),r=un/q,t=Math.max(0,1-d/14),v=Math.min(1,q/60),sc=Math.round(100*(.5*t+.35*r+.15*v));
+let l="Safe";if((d<=3&&r>=.4)||d==0||sc>=65)l="Critical";else if(d<=7||sc>=40)l="Attention";return{l,sc,un:Math.round(un),t,r,v}}
+function calc(){const d=+$("d").value,s=+$("s").value,x=lv(40,d,s);$("vd").textContent=d;$("vs").textContent=s;
+$("b1").style.width=x.t*100+"%";$("b2").style.width=x.r*100+"%";$("b3").style.width=x.v*100+"%";
+$("un").textContent=`About ${x.un} of 40 cups would still be on the shelf at expiry.`;$("sc").textContent=x.sc;
+$("sc").style.color=x.l=="Critical"?"var(--r)":x.l=="Attention"?"var(--amber)":"var(--g)";$("lv").innerHTML=`<span class="pill ${x.l}">${x.l}</span>`}
+$("d").oninput=$("s").oninput=calc;calc();
+const R=[["Minced beef","Meat 2",15,"expired",15,92,"Expired","Remove from shelf"],["Croissants","Bakery 2",36,0,36,94,"Critical"],["Yogurt cups","Dairy 2",40,3,31,76,"Critical"],["Sourdough loaf","Bakery 1",20,1,14,76,"Critical"],["Chicken breast","Meat 1",22,2,12,67,"Critical"],["Strawberries","Produce 3",28,2,10,62,"Attention"],["Cream cheese","Dairy 3",24,5,14,59,"Attention"],["Baby spinach","Produce 1",30,6,6,43,"Attention"],["Whole milk 1L","Dairy 1",60,9,0,33,"Safe","No action"],["Butter 250g","Dairy 4",50,40,0,13,"Safe","No action"]];
+const rk={Expired:0,Critical:1,Attention:2,Safe:3},OW={Dairy:"Priya",Bakery:"Marco",Produce:"Lena",Meat:"Sam"},owner=s=>OW[s.split(" ")[0]];
+function renderTb(){const S=[...R].sort((a,b)=>rk[a[6]]-rk[b[6]]||b[5]-a[5]);
+$("tb").innerHTML=S.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td><span class="pill ${r[6]}">${r[6]}</span></td><td style="color:${r[6]=="Safe"?"var(--mute)":"var(--r)"}">${r[7]||"Move to priority area"}</td></tr>`).join("");
+["Safe","Attention","Critical","Expired"].forEach(k=>$("c_"+k).textContent=R.filter(r=>r[6]==k).length)}
+renderTb();
+const SH=["Dairy 1","Dairy 2","Dairy 3","Dairy 4","Bakery 1","Bakery 2","Produce 1","Produce 2","Produce 3","Meat 1","Meat 2","Meat 3"];
+$("hm").innerHTML=SH.map(s=>`<div class="cell ${s=="Dairy 2"?"on":""}" data-s="${s}">${s}${s=="Dairy 2"?"<small>Critical</small>":""}</div>`).join("");
+$("hm").onclick=e=>{const c=e.target.closest(".cell");if(!c)return;const s=c.dataset.s,b=R.filter(r=>r[1]==s);
+$("hn").innerHTML=b.length?`<b>${s}:</b> `+b.map(r=>`${r[0]} (${r[6]}, score ${r[5]})`).join("; "):`<b>${s}:</b> no batches in the sample data.`};
+$("ack").onclick=function(){this.textContent="Acknowledged ✓";this.style.background="var(--g)"};
+document.querySelectorAll(".opt").forEach(o=>o.onclick=()=>o.classList.add("s"));
+const P=[["A crate arrives","Scan the barcode or QR at the loading dock.",2],["Batch saved","One database row per batch: name, quantity, expiry, shelf.",3],["AI scores urgency","Time, unsold risk and volume become a 0 to 100 score.",4],["Dashboard","A shelf heat map shows where to walk first.",5],["Alert","The section owner is notified before expiry.",6],["Staff decide","Move to the priority area under food-safety rules.",7],["Result feeds next order","Logged outcomes correct the sales rate.",8]],CL=["var(--teal)","var(--g)","var(--amber)","var(--r)","var(--pu)","var(--teal)","var(--g)"];
+$("flow").innerHTML=P.map((p,i)=>`<button class="fs" style="border-top-color:${CL[i]}" data-go="${p[2]}"><i style="background:${CL[i]}">${i+1}</i><b>${p[0]}</b><span>${p[1]}</span></button>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)document.querySelectorAll(".pg")[+b.dataset.go].scrollIntoView({behavior:"smooth"})});
+const A=[],LG=[["08:01","Alert sent to Priya (Dairy)"],["08:01","AI rated Yogurt cups: Critical (score 76)"],["08:00","Batch saved to database"],["08:00","Crate scanned: Yogurt cups, batch YG-2210 (40 cups, Dairy 2)"]];
+const tm=()=>new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+function mkAl(r){const ex=r[6]=="Expired";return{n:r[0],sh:r[1],ex,who:owner(r[1]),ack:false,msg:ex?`${r[2]} units are past expiry. Remove from shelf. Do not sell or donate.`:`${r[2]} units expire ${r[3]==0?"today":"in "+r[3]+" days"}. About ${r[4]} are likely to stay unsold. Move to the priority area.`}}
+R.filter(r=>r[6]=="Critical"||r[6]=="Expired").forEach(r=>A.push(mkAl(r)));
+function drawLg(){$("lg").innerHTML=LG.map(l=>`<div class="lg2"><b>${l[0]}</b>${l[1]}</div>`).join("")}
+function log(t){LG.unshift([tm(),t]);drawLg()}
+function drawAl(){$("ac").textContent=A.filter(a=>!a.ack).length+" waiting for acknowledgement";
+$("al2").innerHTML=A.map((a,i)=>`<div class="ac ${a.ex?"ex":""} ${a.ack?"ok":""}"><small style="color:var(--mute)">ExpiryGuard | to ${a.who} (${a.sh.split(" ")[0]})</small><br><b>${a.ex?"Expired":"Critical"}: ${a.n}, ${a.sh}</b><p style="margin:4px 0 8px">${a.msg}</p><button class="btn" data-ak="${i}" ${a.ack?"disabled":""}>${a.ack?"Acknowledged ✓":"Acknowledge"}</button></div>`).join("")}
+$("al2").onclick=e=>{const b=e.target.closest("[data-ak]");if(!b)return;const a=A[+b.dataset.ak];a.ack=true;log(`${a.who} acknowledged: ${a.n}, ${a.sh}`);drawAl()};
+drawLg();drawAl();
+$("f_sh").innerHTML=SH.map(s=>`<option ${s=="Dairy 3"?"selected":""}>${s}</option>`).join("");
+const SM=[["Greek yogurt",36,3,2,"Dairy 2"],["Rotisserie chicken",18,1,4,"Meat 1"],["Orange juice 1L",48,20,6,"Dairy 1"]];let si=0;
+$("sim").onclick=()=>{const m=SM[si++%3];$("f_n").value=m[0];$("f_q").value=m[1];$("f_d").value=m[2];$("f_s").value=m[3];$("f_sh").value=m[4];$("fr").textContent="Barcode decoded. Check the details, then save."};
+$("save").onclick=()=>{const n=$("f_n").value.trim()||"New batch",q=Math.max(1,+$("f_q").value||1),d=+$("f_d").value,s=Math.max(0,+$("f_s").value||0),sh=$("f_sh").value,x=lv(q,d,s);
+const r=[n,sh,q,d<0?"expired":d,x.un,x.sc,x.l,x.l=="Expired"?"Remove from shelf":x.l=="Safe"?"No action":"Move to priority area"];
+R.push(r);renderTb();log(`Batch scanned: ${n} (${q} units, ${sh})`);log(`AI rated ${n}: ${x.l} (score ${x.sc})`);
+let t=`Saved. ${n} rated ${x.l} (score ${x.sc}).`;
+if(x.l=="Critical"||x.l=="Expired"){A.unshift(mkAl(r));log(`Alert sent to ${owner(sh)} (${sh.split(" ")[0]})`);t+=` Alert sent to ${owner(sh)}.`;drawAl()}
+$("fr").textContent=t};
+</script>
+</body>
+</html>
